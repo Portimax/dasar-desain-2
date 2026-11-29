@@ -1,0 +1,112 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Kuis ASAS PAI &amp; Budi Pekerti Kelas 1</title>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Baloo+2:wght@500;700&family=Amiri:wght@400;700&display=swap">
+<style>
+:root{--bg:#f2f8f7;--card:#fff;--ink:#17323a;--mute:#5a7279;--line:#cfe0de;--main:#0f7c78;--main-ink:#fff;--ok:#1b8a4b;--okbg:#dff3e6;--bad:#c23b3b;--badbg:#fbe4e1;--sun:#f5c542;
+box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}
+@media (prefers-color-scheme:dark){:root:not([data-theme="light"]){--bg:#0f1d20;--card:#172a2e;--ink:#e6f1ef;--mute:#9bb3b3;--line:#2c4549;--main:#4cc4bd;--main-ink:#07221f;--ok:#6fdc9b;--okbg:#17382a;--bad:#ff8f8a;--badbg:#3d1f1f}}
+:root[data-theme="dark"]{--bg:#0f1d20;--card:#172a2e;--ink:#e6f1ef;--mute:#9bb3b3;--line:#2c4549;--main:#4cc4bd;--main-ink:#07221f;--ok:#6fdc9b;--okbg:#17382a;--bad:#ff8f8a;--badbg:#3d1f1f}
+*{box-sizing:border-box}
+html{scroll-padding-top:env(safe-area-inset-top,0px)}
+body{margin:0;background:var(--bg);color:var(--ink);font:17px/1.55 "Baloo 2",system-ui,sans-serif}
+main{max-width:640px;margin:0 auto;padding:20px 16px 48px}
+h1{font-size:1.7rem;line-height:1.2;margin:8px 0 4px}
+.sub{color:var(--mute);margin:0 0 18px}
+.bar{height:10px;background:var(--line);border-radius:6px;overflow:hidden;margin:6px 0 4px}
+.bar i{display:block;height:100%;width:0;background:var(--sun);transition:width .3s}
+.meta{display:flex;justify-content:space-between;color:var(--mute);font-size:.9rem}
+.card{background:var(--card);border:2px solid var(--line);border-radius:18px;padding:18px;margin-top:14px}
+.sec{font-weight:700;color:var(--main);margin:0 0 6px}
+.q{font-size:1.1rem;margin:0 0 12px}
+.ar{font-family:"Amiri","Traditional Arabic",serif;font-size:1.5em;direction:rtl;unicode-bidi:isolate;line-height:1.8}
+.big{display:block;text-align:center;font-size:1.9rem;margin:4px 0 10px}
+.opt{display:block;width:100%;text-align:left;font:inherit;color:inherit;background:var(--bg);border:2px solid var(--line);border-radius:12px;padding:10px 14px;margin:8px 0;cursor:pointer}
+.opt:hover:not(:disabled){border-color:var(--main)}
+.opt:focus-visible,.btn:focus-visible,input:focus-visible,textarea:focus-visible{outline:3px solid var(--main);outline-offset:2px}
+.opt.ok{background:var(--okbg);border-color:var(--ok)}
+.opt.bad{background:var(--badbg);border-color:var(--bad)}
+.opt:disabled{cursor:default}
+input[type=text],textarea{width:100%;font:inherit;color:inherit;background:var(--bg);border:2px solid var(--line);border-radius:12px;padding:10px 14px}
+textarea{min-height:90px}
+.btn{font:inherit;font-weight:700;background:var(--main);color:var(--main-ink);border:0;border-radius:12px;padding:10px 20px;margin-top:12px;cursor:pointer}
+.btn.alt{background:transparent;color:var(--main);border:2px solid var(--main);margin-right:8px}
+.fb{margin-top:12px;padding:10px 14px;border-radius:12px;font-size:.98rem}
+.fb.ok{background:var(--okbg)}.fb.bad{background:var(--badbg)}.fb.info{background:var(--bg);border:2px dashed var(--line)}
+.score{font-size:3rem;font-weight:700;color:var(--main);margin:0}
+.nav{margin-top:6px}
+@media (prefers-reduced-motion:reduce){.bar i{transition:none}}
+</style>
+</head>
+<body>
+<main>
+<h1>Kuis PAI &amp; Budi Pekerti Kelas 1</h1>
+<p class="sub">Asesmen Sumatif Akhir Semester 1 · SD Negeri Merdeka</p>
+<div class="bar" aria-hidden="true"><i id="pb"></i></div>
+<div class="meta"><span id="pos"></span><span id="sc"></span></div>
+<div id="stage"></div>
+</main>
+<script>
+var A=function(t){return '<span class="ar">'+t+'</span>'};
+var S1='سُبْحَانَ اللهِ',T='أَشْهَدُ أَنْ لَا إِلٰهَ إِلَّا اللهُ',R='أَشْهَدُ أَنْ مُحَمَّدًا رَسُوْلُ اللهِ';
+var Q=[
+{k:'Pilihan Ganda',t:'Aminah belajar membaca Al-Qur’an. Ia melihat garis kecil di atas huruf hijaiah. Tanda baca itu bernama harakat ....',o:['fathah','kasrah','dammah'],a:0},
+{k:'Pilihan Ganda',t:'Perhatikan dua huruf hijaiah berikut!',big:A('بِ')+' &nbsp;dan&nbsp; '+A('بُ'),o:[A('بِ')+' dibaca bi, '+A('بُ')+' dibaca bu',A('بِ')+' dibaca bu, '+A('بُ')+' dibaca bi','keduanya dibaca ba'],a:0},
+{k:'Pilihan Ganda',t:'Semua alam di sekitar kita, seperti gunung, laut, dan hewan, diciptakan oleh ....',o:['manusia','Allah Swt.','malaikat'],a:1},
+{k:'Pilihan Ganda',t:'Rafi memberi makan kucing peliharaannya setiap hari dan tidak pernah menyakitinya. Perilaku Rafi merupakan wujud cinta kepada ....',o:['Pencipta, yaitu Allah Swt.','teman-temannya','mainannya'],a:0},
+{k:'Pilihan Ganda',t:'Kalimat ini memiliki arti ....',big:A(S1),o:['Allah Maha Besar','Mahasuci Allah','Segala puji bagi Allah'],a:1},
+{k:'Pilihan Ganda',t:'Melihat gunung yang indah dan laut yang biru, kalimat thayyibah yang tepat diucapkan adalah ....',o:[A(S1),A('الْحَمْدُ لِلّٰهِ'),A('لَا إِلٰهَ إِلَّا اللهُ')],a:0},
+{k:'Pilihan Ganda',t:'Allah Swt. tidak pernah tidur dan tidak pernah lupa. Hal ini menunjukkan bahwa Allah ....',o:['Mahasuci dari segala kekurangan','sama seperti manusia','membutuhkan bantuan makhluk'],a:0},
+{k:'Pilihan Ganda',t:'Jumlah rukun Islam ada ....',o:['tiga','lima','enam'],a:1},
+{k:'Pilihan Ganda',t:'Kalimat ini disebut syahadatain karena ....',big:A(T),o:['berisi dua kalimat syahadat','dibaca dua kali','terdiri dari dua huruf'],a:0},
+{k:'Pilihan Ganda',t:'Syahadat Rasul berisi pengakuan bahwa Nabi Muhammad saw. adalah ....',o:['utusan Allah','malaikat Allah','kitab Allah'],a:0},
+{k:'Pilihan Ganda',t:'Budi hanya menyembah Allah Swt. Ia tidak pernah menyembah berhala, pohon, atau benda lain. Perilaku Budi merupakan pengamalan ....',o:['Syahadat Tauhid','Syahadat Rasul','rukun Islam kelima'],a:0},
+{k:'Pilihan Ganda',t:'Manusia pertama yang diciptakan Allah Swt. adalah ....',o:['Nabi Nuh as.','Nabi Adam as.','Nabi Ibrahim as.'],a:1},
+{k:'Pilihan Ganda',t:'Sebelum turun ke bumi, Nabi Adam as. dan Hawa tinggal di ....',o:['surga','bumi','langit'],a:0},
+{k:'Pilihan Ganda',t:'Nabi Adam as. dan Hawa diturunkan dari surga ke bumi karena ....',o:['ingin tinggal di bumi','melanggar larangan Allah Swt.','diperintahkan malaikat'],a:1},
+{k:'Pilihan Ganda',t:'Dina dituduh merusak buku temannya, padahal ia tidak melakukannya. Dina tidak marah dan tetap tenang. Sikap Dina mencerminkan ....',o:['sabar','sombong','malas'],a:0},
+{k:'Isian',t:'Harakat yang berbentuk garis kecil di bawah huruf hijaiah, contohnya '+A('بِ')+', disebut ....',ans:['kasrah','kasroh'],key:'kasrah'},
+{k:'Isian',t:'Kalimat '+A(S1)+' artinya ....',ans:['mahasuci allah','maha suci allah'],key:'Mahasuci Allah'},
+{k:'Isian',t:'Lafal '+A(R)+' adalah kalimat syahadat ....',ans:['rasul','syahadat rasul'],key:'Rasul'},
+{k:'Isian',t:'Nabi Adam as. diciptakan Allah Swt. dari ....',ans:['tanah','tanah liat'],key:'tanah (tanah liat)'},
+{k:'Isian',t:'Ketika berbuat salah, kita harus ....',ans:['meminta maaf','minta maaf'],key:'meminta maaf'},
+{k:'Uraian',t:'Mengapa kita harus rajin membaca Al-Qur’an? Jelaskan alasanmu!',key:'Karena Al-Qur’an adalah kitab suci Allah yang menjadi petunjuk hidup, dan dengan membacanya kita mendapat pahala.'},
+{k:'Uraian',t:'Sebutkan satu contoh keadaan yang membuat kita mengucapkan '+A(S1)+'!',key:'Melihat pemandangan alam yang indah, misalnya gunung, laut, atau bunga.'},
+{k:'Uraian',t:'Jelaskan arti Syahadat Tauhid '+A(T)+' dengan bahasa sederhana!',key:'Tidak ada Tuhan selain Allah Swt.'},
+{k:'Uraian',t:'Jelaskan arti Syahadat Rasul '+A(R)+' dengan bahasa sederhana!',key:'Nabi Muhammad saw. adalah utusan Allah Swt.'},
+{k:'Uraian',t:'Sebutkan satu contoh sikap yang dapat kita teladani dari Nabi Adam as.!',key:'Sabar, berani mengakui kesalahan, dan meminta maaf kepada Allah.'}
+];
+var i=0,score=0,graded=0,st=document.getElementById('stage');
+function bar(){document.getElementById('pb').style.width=(i/Q.length*100)+'%';
+ document.getElementById('pos').textContent=i<Q.length?'Soal '+(i+1)+' dari '+Q.length:'Selesai';
+ document.getElementById('sc').textContent='Benar: '+score+' dari '+graded+' soal'}
+function shell(q,body){return '<section class="card"><p class="sec">'+q.k+'</p><p class="q">'+q.t+'</p>'+(q.big?'<span class="big">'+q.big+'</span>':'')+body+'<div id="fb"></div><div class="nav" id="nav"></div></section>'}
+function next(label){var n=document.getElementById('nav');n.innerHTML='<button class="btn" id="nx">'+label+'</button>';
+ document.getElementById('nx').onclick=function(){i++;show()};document.getElementById('nx').focus()}
+function fb(c,h){document.getElementById('fb').innerHTML='<div class="fb '+c+'">'+h+'</div>'}
+function show(){bar();
+ if(i>=Q.length){var p=Math.round(score/graded*100);
+  st.innerHTML='<section class="card"><p class="sec">Hasil kuis</p><p class="score">'+score+' / '+graded+'</p><p>Soal pilihan ganda dan isian yang kamu jawab benar: '+p+'%. Soal uraian dinilai sendiri dengan melihat jawaban contoh.</p><button class="btn" id="re">Ulangi kuis</button></section>';
+  document.getElementById('re').onclick=function(){i=0;score=0;graded=0;show()};return}
+ var q=Q[i];
+ if(q.o){var h='';q.o.forEach(function(o,n){h+='<button class="opt" data-n="'+n+'">'+'abc'[n]+'. '+o+'</button>'});
+  st.innerHTML=shell(q,h);
+  st.querySelectorAll('.opt').forEach(function(b){b.onclick=function(){
+   var n=+b.dataset.n,ok=n===q.a;graded++;if(ok)score++;
+   st.querySelectorAll('.opt').forEach(function(x,m){x.disabled=true;if(m===q.a)x.classList.add('ok');else if(m===n)x.classList.add('bad')});
+   fb(ok?'ok':'bad',ok?'Betul! Hebat.':'Belum tepat. Jawaban yang benar: '+'abc'[q.a]+'.');bar();next(i<Q.length-1?'Soal berikutnya':'Lihat hasil')}})}
+ else if(q.ans){st.innerHTML=shell(q,'<input type="text" id="in" autocomplete="off" aria-label="Jawabanmu"><button class="btn" id="ck">Periksa jawaban</button>');
+  var go=function(){var v=document.getElementById('in').value.trim().toLowerCase().replace(/[.\s]+$/,'');if(!v){fb('info','Tulis jawabanmu dulu.');return}
+   var ok=q.ans.indexOf(v)>-1;graded++;if(ok)score++;document.getElementById('in').disabled=true;document.getElementById('ck').remove();
+   fb(ok?'ok':'bad',ok?'Betul! Hebat.':'Belum tepat. Jawaban yang benar: <b>'+q.key+'</b>');bar();next(i<Q.length-1?'Soal berikutnya':'Lihat hasil')};
+  document.getElementById('ck').onclick=go;document.getElementById('in').onkeydown=function(e){if(e.key==='Enter')go()}}
+ else{st.innerHTML=shell(q,'<textarea id="in" aria-label="Jawabanmu"></textarea><button class="btn" id="ck">Lihat jawaban contoh</button>');
+  document.getElementById('ck').onclick=function(){document.getElementById('ck').remove();fb('info','<b>Jawaban contoh:</b> '+q.key);next(i<Q.length-1?'Soal berikutnya':'Lihat hasil')}}
+}
+show();
+</script>
+</body>
+</html>
