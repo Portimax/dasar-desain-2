@@ -1,0 +1,487 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Kuis Bahasa Inggris Kelas 1 SD</title>
+<style>
+  * { box-sizing: border-box; margin: 0; padding: 0; }
+  body {
+    font-family: 'Segoe UI', Tahoma, sans-serif;
+    background: linear-gradient(135deg, #a8edea 0%, #fed6e3 100%);
+    min-height: 100vh;
+    padding: 20px;
+    color: #333;
+  }
+  .container {
+    max-width: 850px;
+    margin: 0 auto;
+    background: #fff;
+    border-radius: 16px;
+    padding: 30px;
+    box-shadow: 0 10px 30px rgba(0,0,0,0.2);
+  }
+  h1 {
+    text-align: center;
+    color: #2c3e50;
+    margin-bottom: 8px;
+    font-size: 1.6rem;
+  }
+  .subtitle {
+    text-align: center;
+    color: #666;
+    margin-bottom: 25px;
+    font-size: 0.95rem;
+  }
+  h2 {
+    background: #e67e22;
+    color: #fff;
+    padding: 10px 15px;
+    border-radius: 8px;
+    font-size: 1.15rem;
+    margin: 25px 0 15px;
+  }
+  .question {
+    background: #f8f9fa;
+    border-left: 5px solid #e67e22;
+    border-radius: 8px;
+    padding: 15px 18px;
+    margin-bottom: 15px;
+  }
+  .question p.q-text {
+    font-weight: 600;
+    margin-bottom: 10px;
+    line-height: 1.5;
+  }
+  label.option {
+    display: block;
+    padding: 8px 12px;
+    margin: 5px 0;
+    background: #fff;
+    border: 2px solid #e1e4e8;
+    border-radius: 8px;
+    cursor: pointer;
+    transition: all 0.2s;
+  }
+  label.option:hover { border-color: #e67e22; background: #fef3e7; }
+  input[type="radio"] { margin-right: 8px; transform: scale(1.15); }
+  .feedback {
+    margin-top: 8px;
+    font-size: 0.9rem;
+    font-weight: 600;
+    display: none;
+  }
+  .feedback.correct { color: #27ae60; display: block; }
+  .feedback.wrong { color: #e74c3c; display: block; }
+  input[type="text"], textarea {
+    width: 100%;
+    padding: 10px 12px;
+    border: 2px solid #e1e4e8;
+    border-radius: 8px;
+    font-family: inherit;
+    font-size: 0.95rem;
+    margin-top: 8px;
+    resize: vertical;
+  }
+  input[type="text"]:focus, textarea:focus {
+    outline: none;
+    border-color: #e67e22;
+  }
+  .answer-key {
+    background: #fff8e1;
+    border-left: 4px solid #f39c12;
+    padding: 10px 12px;
+    border-radius: 6px;
+    font-size: 0.88rem;
+    margin-top: 8px;
+    display: none;
+    color: #7a5c00;
+  }
+  .answer-key.show { display: block; }
+  .btn-check {
+    background: #f39c12;
+    color: #fff;
+    border: none;
+    padding: 6px 14px;
+    border-radius: 6px;
+    cursor: pointer;
+    font-size: 0.85rem;
+    margin-top: 8px;
+    font-weight: 600;
+  }
+  .btn-check:hover { background: #e67e22; }
+  .btn-submit {
+    display: block;
+    width: 100%;
+    padding: 15px;
+    margin-top: 30px;
+    background: linear-gradient(135deg, #27ae60, #2ecc71);
+    color: #fff;
+    border: none;
+    border-radius: 10px;
+    font-size: 1.15rem;
+    font-weight: 700;
+    cursor: pointer;
+    box-shadow: 0 4px 12px rgba(39,174,96,0.4);
+    transition: transform 0.15s;
+  }
+  .btn-submit:hover { transform: translateY(-2px); }
+  .result {
+    margin-top: 25px;
+    padding: 25px;
+    border-radius: 12px;
+    text-align: center;
+    display: none;
+  }
+  .result.show { display: block; }
+  .result h3 { font-size: 1.4rem; margin-bottom: 10px; }
+  .result .score-big {
+    font-size: 2.5rem;
+    font-weight: 800;
+    margin: 10px 0;
+  }
+  .result.good { background: #d4edda; color: #155724; }
+  .result.medium { background: #fff3cd; color: #856404; }
+  .result.bad { background: #f8d7da; color: #721c24; }
+  .emoji { font-size: 1.5rem; margin-right: 6px; }
+</style>
+</head>
+<body>
+<div class="container">
+  <h1>🇬🇧 Kuis Bahasa Inggris Kelas 1 SD</h1>
+  <p class="subtitle">Colors, Shapes, Numbers, Classroom Objects, To Be, Introduction & Time</p>
+
+  <form id="quizForm">
+    <!-- ============ BAGIAN A: PILIHAN GANDA ============ -->
+    <h2>A. Pilihan Ganda (15 Soal)</h2>
+
+    <div class="question" data-type="mc" data-answer="B">
+      <p class="q-text">1. Apa bahasa Inggris dari warna <strong>merah</strong>?</p>
+      <label class="option"><input type="radio" name="q1" value="A"> A. Blue</label>
+      <label class="option"><input type="radio" name="q1" value="B"> B. Red</label>
+      <label class="option"><input type="radio" name="q1" value="C"> C. Green</label>
+      <label class="option"><input type="radio" name="q1" value="D"> D. Yellow</label>
+      <p class="feedback"></p>
+    </div>
+
+    <div class="question" data-type="mc" data-answer="C">
+      <p class="q-text">2. The leaf is …. (Daun itu berwarna …)</p>
+      <label class="option"><input type="radio" name="q2" value="A"> A. red</label>
+      <label class="option"><input type="radio" name="q2" value="B"> B. blue</label>
+      <label class="option"><input type="radio" name="q2" value="C"> C. green</label>
+      <label class="option"><input type="radio" name="q2" value="D"> D. brown</label>
+      <p class="feedback"></p>
+    </div>
+
+    <div class="question" data-type="mc" data-answer="A">
+      <p class="q-text">3. Bahasa Inggris dari <strong>lingkaran</strong> adalah …</p>
+      <label class="option"><input type="radio" name="q3" value="A"> A. Circle</label>
+      <label class="option"><input type="radio" name="q3" value="B"> B. Square</label>
+      <label class="option"><input type="radio" name="q3" value="C"> C. Triangle</label>
+      <label class="option"><input type="radio" name="q3" value="D"> D. Rectangle</label>
+      <p class="feedback"></p>
+    </div>
+
+    <div class="question" data-type="mc" data-answer="C">
+      <p class="q-text">4. Bahasa Inggris dari <strong>segitiga</strong> adalah …</p>
+      <label class="option"><input type="radio" name="q4" value="A"> A. Circle</label>
+      <label class="option"><input type="radio" name="q4" value="B"> B. Square</label>
+      <label class="option"><input type="radio" name="q4" value="C"> C. Triangle</label>
+      <label class="option"><input type="radio" name="q4" value="D"> D. Cone</label>
+      <p class="feedback"></p>
+    </div>
+
+    <div class="question" data-type="mc" data-answer="D">
+      <p class="q-text">5. Bahasa Inggris dari angka <strong>7</strong> adalah …</p>
+      <label class="option"><input type="radio" name="q5" value="A"> A. Six</label>
+      <label class="option"><input type="radio" name="q5" value="B"> B. Eight</label>
+      <label class="option"><input type="radio" name="q5" value="C"> C. Nine</label>
+      <label class="option"><input type="radio" name="q5" value="D"> D. Seven</label>
+      <p class="feedback"></p>
+    </div>
+
+    <div class="question" data-type="mc" data-answer="B">
+      <p class="q-text">6. "Three" adalah angka …</p>
+      <label class="option"><input type="radio" name="q6" value="A"> A. 2</label>
+      <label class="option"><input type="radio" name="q6" value="B"> B. 3</label>
+      <label class="option"><input type="radio" name="q6" value="C"> C. 4</label>
+      <label class="option"><input type="radio" name="q6" value="D"> D. 5</label>
+      <p class="feedback"></p>
+    </div>
+
+    <div class="question" data-type="mc" data-answer="A">
+      <p class="q-text">7. Bahasa Inggris dari <strong>buku</strong> adalah …</p>
+      <label class="option"><input type="radio" name="q7" value="A"> A. Book</label>
+      <label class="option"><input type="radio" name="q7" value="B"> B. Bag</label>
+      <label class="option"><input type="radio" name="q7" value="C"> C. Chair</label>
+      <label class="option"><input type="radio" name="q7" value="D"> D. Desk</label>
+      <p class="feedback"></p>
+    </div>
+
+    <div class="question" data-type="mc" data-answer="C">
+      <p class="q-text">8. Bahasa Inggris dari <strong>penghapus</strong> adalah …</p>
+      <label class="option"><input type="radio" name="q8" value="A"> A. Ruler</label>
+      <label class="option"><input type="radio" name="q8" value="B"> B. Pencil</label>
+      <label class="option"><input type="radio" name="q8" value="C"> C. Eraser</label>
+      <label class="option"><input type="radio" name="q8" value="D"> D. Crayon</label>
+      <p class="feedback"></p>
+    </div>
+
+    <div class="question" data-type="mc" data-answer="A">
+      <p class="q-text">9. I ___ a student.</p>
+      <label class="option"><input type="radio" name="q9" value="A"> A. am</label>
+      <label class="option"><input type="radio" name="q9" value="B"> B. is</label>
+      <label class="option"><input type="radio" name="q9" value="C"> C. are</label>
+      <label class="option"><input type="radio" name="q9" value="D"> D. be</label>
+      <p class="feedback"></p>
+    </div>
+
+    <div class="question" data-type="mc" data-answer="B">
+      <p class="q-text">10. She ___ my friend.</p>
+      <label class="option"><input type="radio" name="q10" value="A"> A. am</label>
+      <label class="option"><input type="radio" name="q10" value="B"> B. is</label>
+      <label class="option"><input type="radio" name="q10" value="C"> C. are</label>
+      <label class="option"><input type="radio" name="q10" value="D"> D. be</label>
+      <p class="feedback"></p>
+    </div>
+
+    <div class="question" data-type="mc" data-answer="C">
+      <p class="q-text">11. The books ___ white.</p>
+      <label class="option"><input type="radio" name="q11" value="A"> A. am</label>
+      <label class="option"><input type="radio" name="q11" value="B"> B. is</label>
+      <label class="option"><input type="radio" name="q11" value="C"> C. are</label>
+      <label class="option"><input type="radio" name="q11" value="D"> D. be</label>
+      <p class="feedback"></p>
+    </div>
+
+    <div class="question" data-type="mc" data-answer="A">
+      <p class="q-text">12. Ucapan salam saat pagi hari adalah …</p>
+      <label class="option"><input type="radio" name="q12" value="A"> A. Good morning</label>
+      <label class="option"><input type="radio" name="q12" value="B"> B. Good afternoon</label>
+      <label class="option"><input type="radio" name="q12" value="C"> C. Good night</label>
+      <label class="option"><input type="radio" name="q12" value="D"> D. Goodbye</label>
+      <p class="feedback"></p>
+    </div>
+
+    <div class="question" data-type="mc" data-answer="B">
+      <p class="q-text">13. "What is your name?" artinya …</p>
+      <label class="option"><input type="radio" name="q13" value="A"> A. Berapa umurmu?</label>
+      <label class="option"><input type="radio" name="q13" value="B"> B. Siapa namamu?</label>
+      <label class="option"><input type="radio" name="q13" value="C"> C. Di mana kamu tinggal?</label>
+      <label class="option"><input type="radio" name="q13" value="D"> D. Apa kabarmu?</label>
+      <p class="feedback"></p>
+    </div>
+
+    <div class="question" data-type="mc" data-answer="D">
+      <p class="q-text">14. Hari <strong>Senin</strong> dalam bahasa Inggris adalah …</p>
+      <label class="option"><input type="radio" name="q14" value="A"> A. Sunday</label>
+      <label class="option"><input type="radio" name="q14" value="B"> B. Tuesday</label>
+      <label class="option"><input type="radio" name="q14" value="C"> C. Friday</label>
+      <label class="option"><input type="radio" name="q14" value="D"> D. Monday</label>
+      <p class="feedback"></p>
+    </div>
+
+    <div class="question" data-type="mc" data-answer="C">
+      <p class="q-text">15. "It is seven o'clock." artinya …</p>
+      <label class="option"><input type="radio" name="q15" value="A"> A. Sekarang jam enam.</label>
+      <label class="option"><input type="radio" name="q15" value="B"> B. Sekarang jam delapan.</label>
+      <label class="option"><input type="radio" name="q15" value="C"> C. Sekarang jam tujuh.</label>
+      <label class="option"><input type="radio" name="q15" value="D"> D. Sekarang jam sembilan.</label>
+      <p class="feedback"></p>
+    </div>
+
+    <!-- ============ BAGIAN B: JAWABAN SINGKAT ============ -->
+    <h2>B. Jawaban Singkat (5 Soal)</h2>
+
+    <div class="question" data-type="short" data-keywords="blue,blu">
+      <p class="q-text">1. Apa bahasa Inggris dari warna <strong>biru</strong>?</p>
+      <input type="text" name="s1" placeholder="Tulis jawabanmu...">
+      <button type="button" class="btn-check" onclick="showKey(this)">Lihat Kunci</button>
+      <div class="answer-key">Blue.</div>
+    </div>
+
+    <div class="question" data-type="short" data-keywords="square,skwer">
+      <p class="q-text">2. Apa bahasa Inggris dari bentuk <strong>persegi</strong>?</p>
+      <input type="text" name="s2" placeholder="Tulis jawabanmu...">
+      <button type="button" class="btn-check" onclick="showKey(this)">Lihat Kunci</button>
+      <div class="answer-key">Square.</div>
+    </div>
+
+    <div class="question" data-type="short" data-keywords="five,faiv,5">
+      <p class="q-text">3. Bahasa Inggris dari angka <strong>5</strong> adalah …</p>
+      <input type="text" name="s3" placeholder="Tulis jawabanmu...">
+      <button type="button" class="btn-check" onclick="showKey(this)">Lihat Kunci</button>
+      <div class="answer-key">Five.</div>
+    </div>
+
+    <div class="question" data-type="short" data-keywords="pencil,pen-sil,pensil">
+      <p class="q-text">4. Apa bahasa Inggris dari benda <strong>pensil</strong>?</p>
+      <input type="text" name="s4" placeholder="Tulis jawabanmu...">
+      <button type="button" class="btn-check" onclick="showKey(this)">Lihat Kunci</button>
+      <div class="answer-key">Pencil.</div>
+    </div>
+
+    <div class="question" data-type="short" data-keywords="is">
+      <p class="q-text">5. Lengkapi: He ___ a boy. (is / am / are)</p>
+      <input type="text" name="s5" placeholder="Tulis jawabanmu...">
+      <button type="button" class="btn-check" onclick="showKey(this)">Lihat Kunci</button>
+      <div class="answer-key">is.</div>
+    </div>
+
+    <!-- ============ BAGIAN C: URAIAN ============ -->
+    <h2>C. Uraian (5 Soal)</h2>
+
+    <div class="question" data-type="essay">
+      <p class="q-text">1. Sebutkan lima warna dalam bahasa Inggris beserta artinya!</p>
+      <textarea name="u1" rows="3" placeholder="Tulis jawabanmu..."></textarea>
+      <button type="button" class="btn-check" onclick="showKey(this)">Lihat Kunci</button>
+      <div class="answer-key">Contoh: Red (merah), Blue (biru), Yellow (kuning), Green (hijau), Black (hitam).</div>
+    </div>
+
+    <div class="question" data-type="essay">
+      <p class="q-text">2. Sebutkan empat bentuk dalam bahasa Inggris beserta artinya!</p>
+      <textarea name="u2" rows="3" placeholder="Tulis jawabanmu..."></textarea>
+      <button type="button" class="btn-check" onclick="showKey(this)">Lihat Kunci</button>
+      <div class="answer-key">Contoh: Square (persegi), Rectangle (persegi panjang), Circle (lingkaran), Triangle (segitiga).</div>
+    </div>
+
+    <div class="question" data-type="essay">
+      <p class="q-text">3. Tulislah angka 1 sampai 10 dalam bahasa Inggris!</p>
+      <textarea name="u3" rows="3" placeholder="Tulis jawabanmu..."></textarea>
+      <button type="button" class="btn-check" onclick="showKey(this)">Lihat Kunci</button>
+      <div class="answer-key">One, Two, Three, Four, Five, Six, Seven, Eight, Nine, Ten.</div>
+    </div>
+
+    <div class="question" data-type="essay">
+      <p class="q-text">4. Jelaskan kapan memakai <strong>is</strong>, <strong>am</strong>, dan <strong>are</strong>! Beri satu contoh masing-masing.</p>
+      <textarea name="u4" rows="3" placeholder="Tulis jawabanmu..."></textarea>
+      <button type="button" class="btn-check" onclick="showKey(this)">Lihat Kunci</button>
+      <div class="answer-key">am untuk I (I am a student); is untuk He/She/It (She is my friend); are untuk You/We/They (They are students).</div>
+    </div>
+
+    <div class="question" data-type="essay">
+      <p class="q-text">5. Tuliskan perkenalan diri dalam bahasa Inggris (nama, umur, dan salam)!</p>
+      <textarea name="u5" rows="3" placeholder="Tulis jawabanmu..."></textarea>
+      <button type="button" class="btn-check" onclick="showKey(this)">Lihat Kunci</button>
+      <div class="answer-key">Contoh: Good morning! My name is Siti. I am seven years old. Nice to meet you.</div>
+    </div>
+
+    <button type="submit" class="btn-submit">✅ Periksa Jawaban</button>
+  </form>
+
+  <div class="result" id="result">
+    <h3 id="resultTitle"></h3>
+    <p class="score-big" id="scoreText"></p>
+    <p id="resultMsg"></p>
+  </div>
+</div>
+
+<script>
+  // Tampilkan kunci jawaban untuk soal singkat/uraian
+  function showKey(btn) {
+    const key = btn.nextElementSibling;
+    key.classList.toggle('show');
+    btn.textContent = key.classList.contains('show') ? 'Sembunyikan Kunci' : 'Lihat Kunci';
+  }
+
+  // Feedback langsung untuk pilihan ganda
+  document.querySelectorAll('.question[data-type="mc"]').forEach(q => {
+    const answer = q.dataset.answer;
+    const feedback = q.querySelector('.feedback');
+    q.querySelectorAll('input[type="radio"]').forEach(radio => {
+      radio.addEventListener('change', () => {
+        if (radio.value === answer) {
+          feedback.textContent = '✅ Benar!';
+          feedback.className = 'feedback correct';
+        } else {
+          feedback.textContent = '❌ Salah. Jawaban benar: ' + answer;
+          feedback.className = 'feedback wrong';
+        }
+      });
+    });
+  });
+
+  // Submit kuis
+  document.getElementById('quizForm').addEventListener('submit', function(e) {
+    e.preventDefault();
+    let mcScore = 0;
+    let shortScore = 0;
+    const totalMC = 15;
+    const totalShort = 5;
+
+    // Hitung pilihan ganda
+    document.querySelectorAll('.question[data-type="mc"]').forEach(q => {
+      const answer = q.dataset.answer;
+      const selected = q.querySelector('input[type="radio"]:checked');
+      if (selected && selected.value === answer) {
+        mcScore++;
+      }
+      const feedback = q.querySelector('.feedback');
+      if (selected) {
+        if (selected.value === answer) {
+          feedback.textContent = '✅ Benar!';
+          feedback.className = 'feedback correct';
+        } else {
+          feedback.textContent = '❌ Salah. Jawaban benar: ' + answer;
+          feedback.className = 'feedback wrong';
+        }
+      } else {
+        feedback.textContent = '⚠️ Belum dijawab. Jawaban benar: ' + answer;
+        feedback.className = 'feedback wrong';
+      }
+    });
+
+    // Hitung jawaban singkat (kata kunci)
+    document.querySelectorAll('.question[data-type="short"]').forEach(q => {
+      const keywords = q.dataset.keywords.split(',').map(k => k.trim().toLowerCase());
+      const input = q.querySelector('input[type="text"]');
+      const val = input.value.toLowerCase().trim();
+      const matched = keywords.some(k => val.includes(k));
+      if (matched && val.length > 0) {
+        shortScore++;
+        input.style.borderColor = '#27ae60';
+        input.style.background = '#eafff2';
+      } else if (val.length > 0) {
+        input.style.borderColor = '#e74c3c';
+        input.style.background = '#fff0f0';
+      }
+    });
+
+    const totalObjective = totalMC + totalShort;
+    const score = Math.round(((mcScore + shortScore) / totalObjective) * 100);
+
+    const result = document.getElementById('result');
+    const title = document.getElementById('resultTitle');
+    const scoreText = document.getElementById('scoreText');
+    const msg = document.getElementById('resultMsg');
+
+    result.className = 'result show';
+    scoreText.textContent = score + ' / 100';
+
+    if (score >= 80) {
+      result.classList.add('good');
+      title.innerHTML = '<span class="emoji">🎉</span>Excellent!';
+      msg.textContent = `Kamu menjawab ${mcScore} dari 15 pilihan ganda dan ${shortScore} dari 5 jawaban singkat dengan benar. Great job!`;
+    } else if (score >= 60) {
+      result.classList.add('medium');
+      title.innerHTML = '<span class="emoji">👍</span>Good Job!';
+      msg.textContent = `Kamu menjawab ${mcScore} dari 15 pilihan ganda dan ${shortScore} dari 5 jawaban singkat dengan benar. Keep practicing!`;
+    } else {
+      result.classList.add('bad');
+      title.innerHTML = '<span class="emoji">💪</span>Keep Trying!';
+      msg.textContent = `Kamu menjawab ${mcScore} dari 15 pilihan ganda dan ${shortScore} dari 5 jawaban singkat dengan benar. Don't give up!`;
+    }
+
+    result.scrollIntoView({ behavior: 'smooth', block: 'center' });
+
+    if (!document.getElementById('essayNote')) {
+      const note = document.createElement('p');
+      note.id = 'essayNote';
+      note.style.cssText = 'margin-top:15px; font-size:0.9rem; font-style:italic;';
+      note.textContent = '📝 Soal uraian (Bagian C) dinilai manual oleh guru dengan melihat kunci jawaban.';
+      result.appendChild(note);
+    }
+  });
+</script>
+</body>
+</html>
