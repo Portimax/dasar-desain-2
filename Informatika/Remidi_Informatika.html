@@ -111,7 +111,7 @@ ul.info{padding-left:20px;margin:8px 0 16px}
       <div class="stat"><b id="rtime">0</b><span class="mu">Waktu</span></div>
     </div>
     <div class="mu" id="rnote"></div>
-    <div class="row" style="justify-content:flex-start"><button><a href="https://forms.gle/RsmztVtaRVZLaGYY8">Selesai</a></button></div>
+    <div class="row" style="justify-content:flex-start"><button><a href="https://forms.gle/H2i4dBmvCHgpwGhNA" target="_blank">Selesai</a></button></div>
   </div>
   <h2 style="margin:18px 2px 10px">Aturan</h2>
   <h3>
@@ -119,7 +119,7 @@ ul.info{padding-left:20px;margin:8px 0 16px}
     <li>- Klik Tombol selesai</li>
     <li>- Upload hasil screenshoot</li>
   </h3>
-  <div id="review"></div!>
+  <!--div id="review"></div! !-->
 </section>
 
 </div>
@@ -216,14 +216,14 @@ function renderResult(timeUp){
   $("rok").textContent=ok;$("rbad").textContent=bad;$("rna").textContent=na;
   $("rtime").textContent=mmss(Math.max(0,Math.round((S.fin-(S.end-DUR*1000))/1000)));
   $("rnote").textContent=(timeUp?"Waktu habis, jawaban dikumpulkan otomatis. ":"")+"Nilai = jumlah benar ÷ "+TOTAL+" × 100.";
-  $("review").innerHTML=Q.map((q,i)=>{
+  if($("review"))$("review").innerHTML=Q.map((q,i)=>{
     const a=S.ans[i],st=a===undefined?["na","Kosong"]:a===q.a?["ok","Benar"]:["no","Salah"];
     const img=q.img!==undefined?'<img class="qimg" src="'+IM[q.img]+'" alt="Ilustrasi soal">':"";
     const opts=q.o.map((o,k)=>'<div class="opt static'+(k===q.a?" ok":k===a?" no":"")+'"><span class="l">'+L[k]+'</span><span>'+o+'</span></div>').join("");
     return '<div class="card"><div style="margin-bottom:6px"><b>Soal '+(i+1)+'</b> <span class="tag '+st[0]+'">'+st[1]+'</span></div><div class="qtext">'+q.q+'</div>'+img+opts+'<div class="mu" style="font-size:.9rem;margin-top:8px">Jawaban benar: <b>'+L[q.a]+'</b>'+(a===undefined?"":" · Jawabanmu: <b>"+L[a]+"</b>")+'</div></div>';
   }).join("");
 }
-$("redo").onclick=()=>{wipe();S=null;$("nm").value="";$("start").disabled=true;show("intro")};
+if($("redo"))$("redo").onclick=()=>{wipe();S=null;$("nm").value="";$("start").disabled=true;show("intro")};
 
 /* Boot */
 S=load();
