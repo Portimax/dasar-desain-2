@@ -1,0 +1,127 @@
+<!DOCTYPE html>
+<html lang="id"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Ujian BAB 1 K3LH – Kelas X DKV</title>
+<style>
+:root{--bg:#f4f6fb;--card:#fff;--tx:#1d2433;--mu:#69738a;--pr:#2f5bea;--ok:#16a34a;--no:#dc2626;--bd:#dde2ee}
+@media(prefers-color-scheme:dark){:root{--bg:#111623;--card:#1b2233;--tx:#e8ecf6;--mu:#99a3bb;--bd:#2c3650}}
+*{box-sizing:border-box}body{margin:0;font-family:system-ui,sans-serif;background:var(--bg);color:var(--tx);line-height:1.5}
+.w{max-width:820px;margin:0 auto;padding:16px}
+.c{background:var(--card);border:1px solid var(--bd);border-radius:14px;padding:20px;margin-bottom:14px}
+h1{font-size:22px;margin:0 0 4px}h2{font-size:18px;margin:0 0 10px}
+input,select{width:100%;padding:10px;border:1px solid var(--bd);border-radius:8px;background:var(--bg);color:var(--tx);font:inherit;margin:4px 0 12px}
+button{font:inherit;padding:10px 18px;border-radius:8px;border:1px solid var(--bd);background:var(--card);color:var(--tx);cursor:pointer}
+button.p{background:var(--pr);color:#fff;border-color:var(--pr)}button:disabled{opacity:.4}
+.top{position:sticky;top:0;z-index:5;display:flex;justify-content:space-between;align-items:center;background:var(--card);border-bottom:1px solid var(--bd);padding:10px 16px}
+#tm{font-size:22px;font-weight:700;font-variant-numeric:tabular-nums}#tm.lo{color:var(--no)}
+.op{display:block;padding:11px 14px;border:1px solid var(--bd);border-radius:10px;margin:8px 0;cursor:pointer}
+.op.s{border-color:var(--pr);background:rgba(47,91,234,.12)}
+.nav{display:flex;flex-wrap:wrap;gap:6px}.nav button{width:40px;padding:6px 0}
+.nav .d{background:var(--pr);color:#fff;border-color:var(--pr)}.nav .cur{outline:2px solid var(--tx)}
+.row{display:flex;gap:10px;justify-content:space-between;margin-top:14px}
+.big{font-size:56px;font-weight:800;color:var(--pr);line-height:1}
+.g{border-left:4px solid var(--ok);padding-left:10px;margin:10px 0}.b{border-left-color:var(--no)}
+.k{background:rgba(22,163,74,.12);padding:8px 12px;border-radius:8px;margin-top:6px;font-size:14px}
+.hide{display:none}.mu{color:var(--mu);font-size:14px}
+@media print{.top,button{display:none}}
+</style></head><body>
+
+<div id="s1" class="w">
+ <div class="c"><h1>Ujian BAB 1 – K3LH</h1><div class="mu">Kelas X DKV · 30 soal pilihan ganda · Waktu 30 menit</div></div>
+ <div class="c">
+  <label>Nama lengkap<input id="nm" placeholder="Nama siswa"></label>
+  <label>Kelas<select id="kl"><option>X DKV A</option><option>X DKV B</option><option>X DKV C</option></select></label>
+  <label>No. absen<input id="ab" inputmode="numeric" placeholder="Contoh: 12"></label>
+  <p class="mu">Timer berjalan setelah tombol Mulai ditekan. Saat waktu habis, jawaban dikumpulkan otomatis dan hasil langsung tampil. Urutan soal dan pilihan jawaban diacak.</p>
+  <button class="p" onclick="start()">Mulai Ujian</button>
+ </div>
+</div>
+
+<div id="s2" class="hide">
+ <div class="top"><div><b id="who"></b><div class="mu" id="pkl"></div></div><div id="tm">30:00</div></div>
+ <div class="w">
+  <div class="c"><div class="nav" id="nav"></div></div>
+  <div class="c" id="q"></div>
+  <div class="row"><button id="pv" onclick="go(-1)">← Sebelumnya</button><button id="nx" class="p" onclick="go(1)">Berikutnya →</button></div>
+  <div class="c" style="margin-top:14px"><button class="p" onclick="ask()">Selesai &amp; Kumpulkan</button>
+   <div id="cf" class="hide"><p id="cft"></p><button class="p" onclick="finish()">Ya, kumpulkan sekarang</button> <button onclick="document.getElementById('cf').className='hide'">Lanjut mengerjakan</button></div></div>
+ </div>
+</div>
+
+<div id="s3" class="hide w"></div>
+
+<script>
+// Format: [soal, jawaban benar, salah1, salah2, salah3]
+const D=[
+["K3LH adalah singkatan dari...","Keselamatan, Kesehatan Kerja, dan Lingkungan Hidup","Kesehatan, Keamanan, dan Lingkungan Hukum","Kebersihan, Kesehatan, dan Lingkungan Hidup","Keselamatan, Kebersihan, dan Lingkungan Kerja"],
+["Kondisi aman dari risiko kecelakaan di tempat kerja disebut...","Keselamatan kerja","Kesehatan kerja","Etika kerja","Budaya kerja"],
+["Upaya menjaga dan meningkatkan derajat kesehatan fisik maupun mental pekerja disebut...","Kesehatan kerja","Keselamatan kerja","Lingkungan hidup","Kontrak kerja"],
+["Perbedaan keselamatan kerja dan kesehatan kerja yang benar adalah...","Keselamatan kerja berfokus mencegah kecelakaan, kesehatan kerja berfokus mencegah penyakit akibat kerja","Keselamatan kerja berfokus pada penyakit, kesehatan kerja berfokus pada kecelakaan","Keduanya sama persis dan tidak ada perbedaan","Keselamatan kerja hanya untuk pimpinan, kesehatan kerja hanya untuk karyawan"],
+["Berikut yang BUKAN tujuan K3LH adalah...","Mengurangi jumlah tenaga kerja","Melindungi tenaga kerja dari kecelakaan","Menjaga kelestarian lingkungan kerja","Meningkatkan produktivitas kerja"],
+["Tujuan penerapan K3LH di bidang DKV yang paling tepat adalah...","Menciptakan lingkungan kerja yang aman, sehat, dan lestari sehingga produktivitas terjaga","Mempercepat pekerjaan dengan mengabaikan aturan","Menambah jam kerja karyawan","Mengurangi kualitas hasil karya"],
+["UU No. 1 Tahun 1970 mengatur tentang...","Keselamatan Kerja","Ketenagakerjaan","Kesehatan Masyarakat","Perlindungan Konsumen"],
+["Isi pokok UU No. 1 Tahun 1970 adalah...","Syarat-syarat keselamatan kerja di tempat kerja serta kewajiban pengurus dan tenaga kerja","Standar upah minimum pekerja","Aturan cuti tahunan karyawan","Perlindungan hak konsumen"],
+["Pasal 86 ayat (1) UU No. 13 Tahun 2003 mengatur tentang...","Hak pekerja atas perlindungan keselamatan dan kesehatan kerja","Sistem Manajemen K3 (SMK3)","Sanksi pidana pelanggar K3","Standar lingkungan kerja"],
+["PP No. 50 Tahun 2012 mengatur tentang...","Sistem Manajemen K3 (SMK3)","Keselamatan Kerja","Ketenagakerjaan","K3 Lingkungan Kerja"],
+["Permenaker No. 5 Tahun 2018 secara khusus mengatur tentang...","Keselamatan dan Kesehatan Kerja Lingkungan Kerja","Upah minimum pekerja","Jam kerja karyawan","Cuti tahunan"],
+["Peraturan yang mengatur SMK3 dan K3 Lingkungan Kerja secara berurutan adalah...","PP No. 50 Tahun 2012 dan Permenaker No. 5 Tahun 2018","UU No. 1 Tahun 1970 dan UU No. 13 Tahun 2003","Permenaker No. 5 Tahun 2018 dan PP No. 50 Tahun 2012","UU No. 13 Tahun 2003 dan UU No. 1 Tahun 1970"],
+["Perusahaan yang mengabaikan penerapan K3 dapat dikenai...","Sanksi administratif hingga pidana sesuai ketentuan","Penghargaan","Bonus tahunan","Potongan pajak"],
+["Tinta, thinner, dan lem yang disimpan di ruang tertutup tanpa ventilasi termasuk potensi bahaya...","Bahan kimia","Ergonomi","Kebisingan","Listrik"],
+["Perbedaan potensi bahaya listrik dan ergonomi yang benar adalah...","Listrik berasal dari arus/instalasi (kabel terkelupas), ergonomi dari posisi atau cara kerja yang salah","Listrik berasal dari posisi kerja, ergonomi dari kabel terkelupas","Keduanya sama-sama bahaya kebisingan","Listrik berasal dari bahan kimia, ergonomi dari cahaya"],
+["Contoh potensi bahaya listrik di lingkungan DKV adalah...","Kabel terkelupas dan stop kontak menumpuk","Kertas berserakan","Suara musik terlalu keras","Cahaya ruangan redup"],
+["Posisi kerja yang salah saat mengangkat beban berat termasuk potensi bahaya...","Ergonomi","Listrik","Kebisingan","Bahan kimia"],
+["Fungsi utama sarung tangan sebagai APD adalah...","Melindungi tangan dari benda tajam, panas, atau bahan kimia","Melindungi mata dari serpihan","Mengurangi kebisingan","Melindungi saluran pernapasan"],
+["Fungsi utama masker sebagai APD adalah...","Melindungi saluran pernapasan dari uap tinta dan debu","Melindungi tangan dari benda tajam","Melindungi mata dari serpihan","Mengurangi kebisingan"],
+["Fungsi utama kacamata pelindung (safety goggles) adalah...","Melindungi mata dari serpihan material dan percikan bahan kimia","Melindungi tubuh dari tinta","Melindungi telinga dari kebisingan","Melindungi tangan dari panas"],
+["Fungsi utama apron/celemek kerja adalah...","Melindungi tubuh dan pakaian dari tinta atau bahan kimia","Melindungi telinga dari suara keras","Melindungi mata dari cahaya","Melindungi kaki dari benda tajam"],
+["Langkah memilih APD yang tepat adalah...","Mengidentifikasi potensi bahaya terlebih dahulu, lalu menyesuaikan jenis APD","Memilih APD yang paling mahal","Memilih APD yang paling nyaman saja","Tidak memakai APD agar gerak lebih bebas"],
+["APD yang paling tepat digunakan saat memotong bahan akrilik adalah...","Sarung tangan dan kacamata pelindung","Payung","Headset musik","Sepatu sandal"],
+["APD yang paling tepat digunakan saat bekerja di ruang percetakan dengan tinta solvent adalah...","Masker","Payung","Kacamata renang","Sepatu sandal"],
+["Kontrak keselamatan kelas sebaiknya disepakati...","Sebelum kegiatan praktik dimulai","Setelah terjadi kecelakaan","Pada akhir semester","Saat ujian berlangsung"],
+["Berikut yang BUKAN termasuk isi kontrak keselamatan kelas adalah...","Bercanda dengan alat praktik agar tidak tegang","Menggunakan APD saat praktik berisiko","Melaporkan potensi bahaya kepada guru","Menjaga kebersihan area kerja"],
+["Murid perlu menandatangani kontrak keselamatan kelas karena kontrak tersebut...","Menumbuhkan kebiasaan dan tanggung jawab menjaga keselamatan","Menambah beban tugas administratif","Menjadi syarat kenaikan kelas","Mengurangi jumlah pertemuan praktik"],
+["Tangan siswa terluka saat memakai cutter tanpa APD dan tergesa-gesa. Penyebab utama kecelakaan tersebut adalah...","Tidak memakai APD dan kurang hati-hati","Cutter terlalu tajam sehingga tidak bisa dihindari","Sudah takdir","Ruangan terlalu bersih"],
+["Langkah yang tepat saat menemukan kabel listrik terkelupas di area kerja adalah...","Melaporkan kepada guru/penanggung jawab agar segera ditangani","Membiarkannya karena bukan tanggung jawab sendiri","Menyentuhnya untuk memastikan aman","Menutupnya dengan kertas"],
+["Contoh tindakan preventif sebelum memulai praktik di studio DKV adalah...","Memeriksa kondisi alat, kabel, dan menggunakan APD yang sesuai","Langsung menyalakan semua mesin tanpa pengecekan","Mengabaikan instruksi guru","Bekerja tanpa memperhatikan kebersihan area"]
+];
+const $=i=>document.getElementById(i),L='ABCD',DUR=1800;
+const shuf=a=>{a=a.slice();for(let i=a.length-1;i>0;i--){const j=Math.random()*(i+1)|0;[a[i],a[j]]=[a[j],a[i]]}return a};
+const esc=t=>String(t).replace(/[&<>"]/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]));
+const fmt=s=>String(Math.floor(s/60)).padStart(2,'0')+':'+String(s%60).padStart(2,'0');
+let Q,cur=0,ans=[],end,iv,done=false;
+function start(){
+ const n=$('nm').value.trim();if(!n){alert('Isi nama terlebih dahulu.');return}
+ Q=shuf(D).map(r=>{const o=shuf(r.slice(1).map((t,i)=>({t,ok:i==0})));return{q:r[0],o,a:o.findIndex(x=>x.ok)}});
+ ans=Array(Q.length).fill(null);
+ $('who').textContent=n;$('pkl').textContent=$('kl').value+($('ab').value?' · No. '+$('ab').value:'');
+ $('s1').className='hide';$('s2').className='';
+ end=Date.now()+DUR*1000;tick();iv=setInterval(tick,500);render();
+}
+function tick(){
+ const r=Math.max(0,Math.ceil((end-Date.now())/1000));
+ $('tm').textContent=fmt(r);$('tm').className=r<=300?'lo':'';
+ if(r<=0&&!done)finish();
+}
+function render(){
+ const q=Q[cur];
+ $('q').innerHTML='<h2>Soal '+(cur+1)+' dari '+Q.length+'</h2><p>'+esc(q.q)+'</p>'+
+  q.o.map((o,k)=>'<label class="op'+(ans[cur]===k?' s':'')+'"><input type="radio" name="o" style="width:auto;margin:0 8px 0 0" '+(ans[cur]===k?'checked':'')+' onchange="ans[cur]='+k+';render()">'+L[k]+'. '+esc(o.t)+'</label>').join('');
+ $('pv').disabled=cur==0;$('nx').disabled=cur==Q.length-1;
+ $('nav').innerHTML=Q.map((_,i)=>'<button class="'+(ans[i]!==null?'d ':'')+(i==cur?'cur':'')+'" onclick="cur='+i+';render()">'+(i+1)+'</button>').join('');
+}
+function go(d){cur=Math.min(Q.length-1,Math.max(0,cur+d));render()}
+function ask(){$('cft').textContent='Belum dijawab: '+ans.filter(a=>a===null).length+' soal. Kumpulkan sekarang?';$('cf').className=''}
+function finish(){
+ if(done)return;done=true;clearInterval(iv);
+ const rem=Math.max(0,Math.ceil((end-Date.now())/1000)),used=DUR-rem;
+ const ok=Q.filter((q,i)=>ans[i]===q.a).length,kos=ans.filter(a=>a===null).length,sc=Math.round(ok/Q.length*100);
+ let h='<div class="c" style="text-align:center"><div class="mu">Hasil Ujian · '+esc($('who').textContent)+' · '+esc($('pkl').textContent)+'</div>'+
+ '<div class="big">'+sc+'</div><p>Nilai (0–100)</p>'+
+ '<p><b style="color:var(--ok)">Benar: '+ok+'</b> · <b style="color:var(--no)">Salah: '+(Q.length-ok-kos)+'</b> · Kosong: '+kos+'<br><span class="mu">Waktu terpakai: '+fmt(used)+'</span></p>'+
+ '<button onclick="window.print()">Cetak / Simpan PDF</button></div>'+
+ '<div class="c"><h2>Pembahasan</h2>'+Q.map((q,i)=>{const g=ans[i]===q.a;
+  return '<div class="g'+(g?'':' b')+'"><b>'+(i+1)+'. '+esc(q.q)+'</b><br>Jawabanmu: '+(ans[i]===null?'<i>kosong</i>':L[ans[i]]+'. '+esc(q.o[ans[i]].t))+' '+(g?'✅':'❌')+
+  (g?'':'<div class="k">Jawaban benar: '+L[q.a]+'. '+esc(q.o[q.a].t)+'</div>')+'</div>'}).join('')+'</div>';
+ $('s2').className='hide';$('s3').className='w';$('s3').innerHTML=h;window.scrollTo(0,0);
+}
+</script></body></html>
