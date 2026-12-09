@@ -115,15 +115,11 @@ function finish(){
  if(done)return;done=true;clearInterval(iv);
  const rem=Math.max(0,Math.ceil((end-Date.now())/1000)),used=DUR-rem;
  const ok=Q.filter((q,i)=>ans[i]===q.a).length,kos=ans.filter(a=>a===null).length,sc=Math.round(ok/Q.length*100);
- let h='<div class="c" style="text-align:center"><div class="mu">Hasil Ujian · '+esc($('who').textContent)+' · '+esc($('pkl').textContent)+'</div>'+
+ const h='<div class="c" style="text-align:center"><div class="mu">Hasil Ujian · '+esc($('who').textContent)+' · '+esc($('pkl').textContent)+'</div>'+
  '<div class="big">'+sc+'</div><p>Nilai (0–100)</p>'+
  '<p><b style="color:var(--ok)">Benar: '+ok+'</b> · <b style="color:var(--no)">Salah: '+(Q.length-ok-kos)+'</b> · Kosong: '+kos+'<br><span class="mu">Waktu terpakai: '+fmt(used)+'</span></p>'+
- '<div></p>Sebelum pilih tombol kirim, Screenshoot halaman ini. Karena halama ini akan dikirim</p></div>'+
-  '<button><b><a href="https://forms.gle/ZbUvAsfhrGjqRsCUA" target="_blank">KIRIM</a></button></div>'
-} /**
- '<div class="c"><h2>Pembahasan</h2>'+Q.map((q,i)=>{const g=ans[i]===q.a;
-  return '<div class="g'+(g?'':' b')+'"><b>'+(i+1)+'. '+esc(q.q)+'</b><br>Jawabanmu: '+(ans[i]===null?'<i>kosong</i>':L[ans[i]]+'. '+esc(q.o[ans[i]].t))+' '+(g?'✅':'❌')+
-  (g?'':'<div class="k">Jawaban benar: '+L[q.a]+'. '+esc(q.o[q.a].t)+'</div>')+'</div>'}).join('')+'</div>';
+ '<p><b>Sebelum menekan tombol KIRIM, screenshot halaman ini terlebih dahulu.</b></p>'+
+ '<a href="https://forms.gle/ZbUvAsfhrGjqRsCUA" target="_blank" rel="noopener" style="display:inline-block;padding:10px 18px;border-radius:8px;background:var(--pr);color:#fff;text-decoration:none;font-weight:600">KIRIM</a></div>';
  $('s2').className='hide';$('s3').className='w';$('s3').innerHTML=h;window.scrollTo(0,0);
-} **/
+}
 </script></body></html>
