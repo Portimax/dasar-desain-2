@@ -118,7 +118,8 @@ function finish(){
  let h='<div class="c" style="text-align:center"><div class="mu">Hasil Ujian · '+esc($('who').textContent)+' · '+esc($('pkl').textContent)+'</div>'+
  '<div class="big">'+sc+'</div><p>Nilai (0–100)</p>'+
  '<p><b style="color:var(--ok)">Benar: '+ok+'</b> · <b style="color:var(--no)">Salah: '+(Q.length-ok-kos)+'</b> · Kosong: '+kos+'<br><span class="mu">Waktu terpakai: '+fmt(used)+'</span></p>'+
- '<button><a href="">KIRIM</a></button></div>'
+ '<div></p>Sebelum pilih tombol kirim, Screenshoot halaman ini. Karena halama ini akan dikirim</p></div>'+
+  '<button><b><a href="https://forms.gle/ZbUvAsfhrGjqRsCUA" target="_blank">KIRIM</a></button></div>'
 } /**
  '<div class="c"><h2>Pembahasan</h2>'+Q.map((q,i)=>{const g=ans[i]===q.a;
   return '<div class="g'+(g?'':' b')+'"><b>'+(i+1)+'. '+esc(q.q)+'</b><br>Jawabanmu: '+(ans[i]===null?'<i>kosong</i>':L[ans[i]]+'. '+esc(q.o[ans[i]].t))+' '+(g?'✅':'❌')+
