@@ -118,10 +118,11 @@ function finish(){
  let h='<div class="c" style="text-align:center"><div class="mu">Hasil Ujian · '+esc($('who').textContent)+' · '+esc($('pkl').textContent)+'</div>'+
  '<div class="big">'+sc+'</div><p>Nilai (0–100)</p>'+
  '<p><b style="color:var(--ok)">Benar: '+ok+'</b> · <b style="color:var(--no)">Salah: '+(Q.length-ok-kos)+'</b> · Kosong: '+kos+'<br><span class="mu">Waktu terpakai: '+fmt(used)+'</span></p>'+
- '<button onclick="window.print()">Cetak / Simpan PDF</button></div>'+
+ '<button><a href="">KIRIM</a></button></div>'
+} /**
  '<div class="c"><h2>Pembahasan</h2>'+Q.map((q,i)=>{const g=ans[i]===q.a;
   return '<div class="g'+(g?'':' b')+'"><b>'+(i+1)+'. '+esc(q.q)+'</b><br>Jawabanmu: '+(ans[i]===null?'<i>kosong</i>':L[ans[i]]+'. '+esc(q.o[ans[i]].t))+' '+(g?'✅':'❌')+
   (g?'':'<div class="k">Jawaban benar: '+L[q.a]+'. '+esc(q.o[q.a].t)+'</div>')+'</div>'}).join('')+'</div>';
  $('s2').className='hide';$('s3').className='w';$('s3').innerHTML=h;window.scrollTo(0,0);
-}
+} **/
 </script></body></html>
